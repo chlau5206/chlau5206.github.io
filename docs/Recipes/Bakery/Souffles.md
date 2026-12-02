@@ -1,3 +1,13 @@
+---
+title: Souffles
+category: Recipes
+tags:
+  - Recipes
+  - Bakery
+status: in progress
+created: 2026-11-23
+updated: 2026-11-23
+---
 Basic Souffles
 (https://www.eggs.ca/recipes/basic-souffle)
 Ingredients

@@ -49,4 +49,3 @@ updated: 2026-11-02
 1. Melt 40g butter in a pan. Whisk in 40g of plain flour and stir for two mins. Add 150mL of veg stock and 150mL of beef stock and continue to stir. Add 150mL of double cream, 2 tsp of soy sauce and 1 tsp of Dijon mustard. Bring it to simmer and allow sauce to thicken. 
 2. When ready to eat, serve with your favourite potatoes - either creamy mash or mini new boiled potatoes. Enjoy!
 3. Ikea is not the only brand to have shared the secret recipe for one of its most-loved dishes.
-

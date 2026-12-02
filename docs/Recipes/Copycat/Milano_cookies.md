@@ -40,4 +40,3 @@ updated: 2026-11-02
 8. While the cookies are baking, heat the chocolate and heavy cream over a double boiler until smooth. Allow to cool completely.
 9. Drop a teaspoon of the ganache onto half the cookies and top with the other half of the cookies. The ganache will harden over time.
 10. Store in an airtight container for up to 5 days.
-

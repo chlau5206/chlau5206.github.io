@@ -1,0 +1,6 @@
+- 1/2 cup mayonnaise
+- 3 tbsp ketchup
+- 1 tsp Worcestershire sauce
+- 1 tsp garlic powder
+- 1/2 tsp black pepper 
+- 1/2 tsp salt

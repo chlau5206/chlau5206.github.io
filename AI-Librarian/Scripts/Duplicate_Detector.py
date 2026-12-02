@@ -33,20 +33,10 @@ from lib.metadata_utils import *
 # =====================================================================
 # CONFIG
 # =====================================================================
-skip_config = Path("Scripts/supporting/skip_config.yml")
+SKIP_CONFIG = Path("Scripts/supporting/skip_config.yml")
 
-DEFAULT_SKIP_FOLDERS = ({
-    "Reports",
-    "Archive"
-})
-
-DEFAULT_SKIP_FILES = ({
-    "index.md",
-    "README.md"
-})
-
-# DEFAULT_SKIP_FILES = load_skip_config(skip_config)
-
+DEFAULT_SKIP_FOLDERS = ({"Reports", "Archive"})
+DEFAULT_SKIP_FILES = ({"index.md", "README.md"})
 DEFAULT_THRESHOLD = 85
 NOW = datetime.now()
 
@@ -55,92 +45,72 @@ NOW = datetime.now()
 # =====================================================================
 
 def similarity(a: str, b: str) -> float:
+    """Calculate string similarity percentage"""
     return SequenceMatcher(None, a, b).ratio() * 100
 
-def md5_hash(text: str) -> str:
-    return hashlib.md5(text.encode("utf-8")).hexdigest()
-
+# def md5_hash(text: str) -> str:
+#     """Generate MD5 hash of text"""
+#     return hashlib.md5(text.encode()).hexdigest()
 
 # =====================================================================
-# DUPLICATE ANALYSIS
+# MAIN LOGIC
 # =====================================================================
 
-def analyze_files(files, threshold):
-
-    filename_matches = []
-    content_matches = []
-    exact_duplicates = []
-
-    content_hashes = {}
-
+def analyze_duplicates(files: list[Path], threshold: int) -> tuple[list[list[Path]], list[tuple[float, Path, Path]], list[tuple[float, Path, Path]]]:
+    """
+    Analyze files for duplicates and similar content
+    
+    Args:
+        files: List of Path objects to analyze
+        threshold: Minimum similarity percentage for matches
+    
+    Returns:
+        (exact_duplicates, filename_matches, content_matches)
+    """
+    # Pre-read all files to avoid repeated I/O
+    file_data = []
     for file in files:
-
         text = read_markdown(file)
-
+        file_data.append((file, text, file.stem))
+    
+    # Step 1: Identify exact duplicates
+    content_hashes = {}
+    for file, text, stem in file_data:
         file_hash = md5_hash(text)
-
         if file_hash not in content_hashes:
             content_hashes[file_hash] = []
-
         content_hashes[file_hash].append(file)
-
-    # Exact duplicates
-
-    for hash_value, matching_files in content_hashes.items():
-
-        if len(matching_files) > 1:
-
-            exact_duplicates.append(matching_files)
-
-    # Similarity check
-
-    total = len(files)
-
-    for i in range(total):
-
-        file_a = files[i]
-        name_a = file_a.stem.lower()
-        text_a = read_markdown(file_a)
-
-        for j in range(i + 1, total):
-
-            file_b = files[j]
-            name_b = file_b.stem.lower()
-            text_b = read_markdown(file_b)
-
-            # Filename similarity
-
+    
+    exact_duplicates = [
+        matching_files 
+        for matching_files in content_hashes.values()
+        if len(matching_files) > 1
+    ]
+    
+    # Step 2: Find filename and content matches
+    filename_matches = []
+    content_matches = []
+    
+    for i, (file_a, text_a, stem_a) in enumerate(file_data):
+        name_a = stem_a.lower()
+        for j, (file_b, text_b, stem_b) in enumerate(file_data[i+1:], start=i+1):
+            name_b = stem_b.lower()
+            
+            # Calculate filename similarity
             name_score = similarity(name_a, name_b)
-
             if name_score >= threshold:
-
-                filename_matches.append(
-                    (name_score, file_a, file_b)
-                )
-
-            # Content similarity
-
+                filename_matches.append((name_score, file_a, file_b))
+            
+            # Calculate content similarity
             content_score = similarity(text_a, text_b)
-
             if content_score >= threshold:
-
-                content_matches.append(
-                    (content_score, file_a, file_b)
-                )
-
-    filename_matches.sort(reverse=True, key=lambda x: x[0])
-    content_matches.sort(reverse=True, key=lambda x: x[0])
-
-    return (
-        exact_duplicates,
-        filename_matches,
-        content_matches,
-    )
-
-
-# =====================================================================
-# REPORT
-# =====================================================================
+                content_matches.append((content_score, file_a, file_b))
+    
+    # Sort matches by score descending
+    filename_matches.sort(key=lambda x: x[0], reverse=True)
+    content_matches.sort(key=lambda x: x[0], reverse=True)
+    
+    return (exact_duplicates, filename_matches, content_matches)
 
 def generate_report(
     output_file,
@@ -238,69 +208,46 @@ def generate_report(
 
 
 # =====================================================================
-# MAIN
+# MAIN EXECUTION
 # =====================================================================
 
 def main():
-
     parser = argparse.ArgumentParser(
-        description="Detect duplicate markdown notes."
+        description="Detect duplicate markdown notes"
     )
-
     parser.add_argument(
         "--docs", "-s",
         default="docs",
-        # required=True,
         help="Docs root directory"
     )
-
-    parser.add_argument(
-        "--dry-run", "-d",
-        action="store_true",
-        help="Preview changes only"
-    )
-
     parser.add_argument(
         "--threshold",
         type=int,
         default=DEFAULT_THRESHOLD,
-        help="Similarity threshold"
+        help="Minimum similarity percentage for matches"
     )
-
     args = parser.parse_args()
 
     docs_root = Path(args.docs)
-
     files = get_markdown_files(docs_root, DEFAULT_SKIP_FOLDERS, DEFAULT_SKIP_FILES)
-    (
-        exact_duplicates,
-        filename_matches,
-        content_matches,
-    ) = analyze_files(
-        files,
-        args.threshold
-    )
-
-    report_file = (
-        docs_root
-        / "reports"
-        / f"Duplicate_Report_{NOW.strftime('%Y-%m-%d_%H-%M')}.md"
-    )
-
+    
+    # Analyze duplicates
+    exact_duplicates, filename_matches, content_matches = analyze_duplicates(files, args.threshold)
+    
+    # Generate report file
+    report_file = docs_root / "reports" / f"Duplicate_Report_{NOW.strftime('%Y-%m-%d_%H-%M')}.md"
+    
+    # Generate report
     generate_report(
         report_file,
         exact_duplicates,
         filename_matches,
         content_matches,
-        args.threshold,
+        args.threshold
     )
-
-    print()
-    print("Duplicate Report Generated")
-    print(report_file)
-    print()
-
+    
+    print(f"\nDuplicate Report Generated")
+    print(f"Report: {report_file}")
 
 if __name__ == "__main__":
     main()
-
