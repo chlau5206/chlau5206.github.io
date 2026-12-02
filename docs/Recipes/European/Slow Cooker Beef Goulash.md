@@ -46,4 +46,4 @@ Notes
 By
 Rose Ziemann
 
-![](Attachments/image002.jpg)
+![](../Attachments/Slow%20Cooker%20Lemon%20Garlic%20Chicken.jpg)

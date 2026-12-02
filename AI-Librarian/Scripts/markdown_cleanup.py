@@ -123,14 +123,14 @@ def main():
     )
 
     parser.add_argument(
-        "--docs", "-s",
+        "--docs", 
         default="docs",
         # required=True,
         help="Docs root directory"
     )
 
     parser.add_argument(
-        "--dry-run", "-d",
+        "--dry-run", 
         action="store_true",
         help="Preview changes only"
     )

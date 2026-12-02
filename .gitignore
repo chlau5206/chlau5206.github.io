@@ -17,6 +17,7 @@ Reports/
 Testing/
 Migrate_to_md.py
 
+
 # Compiled source #
 ###################
 *.com
@@ -87,4 +88,4 @@ __pycache__/
 .vscode/
 
 # Ignore Smart Environment folder
-.smart-env
+.smart-env/

@@ -10,4 +10,3 @@ GARLIC AIOLI:
 GARLIC AIOLI:
 
 Combine the garlic, egg, lemon juice, parsley, salt and pepper in a food processor or blender and puree. Add the oil in a slow stream and continue to process until the mixture has formed a thick emulsion. Yield: about 3/4 cup.
-

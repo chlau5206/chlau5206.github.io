@@ -32,4 +32,3 @@ Recipe #3  (https://www.powerplantpnw.com/blog/classic-teriyaki-restaurant-side-
 1/4 tsp 	garlic powder
 6-8 grinds	Fresh black pepper 
 1 tbsp 		water
-

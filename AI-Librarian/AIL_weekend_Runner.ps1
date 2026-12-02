@@ -6,8 +6,8 @@ Write-Host " AI Librarian Weekly Maintenance"
 Write-Host "==================================="
 Write-Host ""
 
-# $docsPath = "..\docs"
-$docsPath = "..\Staging\Testing"
+$docsPath = "..\docs"
+# $docsPath = "..\Staging\Testing"
 $dryRun = " "  #   "--dry-run"
 $scriptPath = "Scripts"
 
@@ -15,7 +15,7 @@ $Scripts = @(
     "Metadata_Classifier.py"
     , "Markdown_Cleanup.py" 
     , "Note_Health_Report.py"
-    , "Duplicate_Detector.py"
+    # , "Duplicate_Detector.py"
     # , "AI_Tag_Generator.py"
     # , "AI_Curator_Report.py"
 )

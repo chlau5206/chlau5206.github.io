@@ -10,6 +10,7 @@ Upstream:
 """
 
 from pathlib import Path
+import hashlib
 import yaml      #print (yaml.__version__)
 
 def normalize_filename(filename: str) -> str:
@@ -147,3 +148,7 @@ def get_markdown_files(
 
     return sorted(files)
 
+def md5_hash(text: str) -> str:
+    """Generate MD5 hash of text"""
+    # return hashlib.md5(text.encode("utf-8")).hexdigest()
+    return hashlib.md5(text.encode()).hexdigest()
