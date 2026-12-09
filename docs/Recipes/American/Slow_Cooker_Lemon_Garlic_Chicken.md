@@ -47,4 +47,4 @@ updated: 2026-11-25
    minutes or until browned and crisp. Serve immediately with the vegetables.
 
 
-![](../Attachments/Slow%20Cooker%20Lemon%20Garlic%20Chicken.jpg)
+![](Attachments/Slow%20Cooker%20Lemon%20Garlic%20Chicken.jpg)

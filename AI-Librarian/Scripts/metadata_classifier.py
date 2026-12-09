@@ -216,10 +216,20 @@ def main():
             md_file.name
         )
 
-        if new_name != md_file.name:
+        if new_name != md_file.name :
 
-            new_path = md_file.with_name(
-                new_name
+            # # Generate unique filename with sequence
+            # new_path = generate_unique_sequence_filename(
+            #     base_name=new_name.split(".")[0],
+            #     extension=md_file.suffix
+            # )
+
+            # Generate unique filename WITH correct directory context
+            base_name = new_name.split(".")[0]
+            new_path = md_file.parent / generate_unique_sequence_filename(
+                base_name=base_name,
+                max_attempts=5,
+                extension=md_file.suffix
             )
 
             print(
@@ -227,10 +237,17 @@ def main():
                 f"{md_file.name} -> {new_name}"
             )
 
-            if not args.dry_run:
-                md_file.rename(new_path)
+            # if not args.dry_run:
+            #     md_file.rename(new_path)
 
-            md_file = new_path
+            # md_file = new_path
+
+            if not args.dry_run:
+                try:
+                    md_file.rename(new_path)
+                except Exception as e:
+                    print(f"ERROR: Failed to rename {md_file.name} to {new_path.name}: {e}")
+                    continue  # Continue with next file
 
         process_file(
             md_file,

@@ -57,4 +57,4 @@ Pour pasta into large serving bowl. Zest lemon over the dish, being
 carefull not to zest the white part of the lemon, which is bitter. Garnish with
 remaining parsley. Serve immediately.
 
-![](../Attachments/Spaghetti%20with%20Clams.jpg)
+![](Attachments/Spaghetti%20with%20Clams.jpg)

@@ -13,8 +13,8 @@ $scriptPath = "Scripts"
 
 $Scripts = @(
     "Metadata_Classifier.py"
-    , "Markdown_Cleanup.py" 
-    , "Note_Health_Report.py"
+    # , "Markdown_Cleanup.py" 
+    # , "Note_Health_Report.py"
     # , "Duplicate_Detector.py"
     # , "AI_Tag_Generator.py"
     # , "AI_Curator_Report.py"

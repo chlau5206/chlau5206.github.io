@@ -6,39 +6,42 @@ tags:
   - Italian
 status: in progress
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-12-09
 ---
-### Biscotti
+# Biscotti
 
 Ingredients:
-..................................................
 Wet & add-ins
-	2 			large eggs (2.2oz each)
-	1/4 cup	 	Unsalted butter
-	2 tsp		Vanilla extract/Anise extract
-	1/3 cup		Sugar (or 1/4 cup honey)
+	- 2 			    large eggs (2.2oz each)
+	- 1/4 cup	Unsalted butter
+	- 2 tsp		Vanilla extract/Anise extract
+	- 1/3 cup	Sugar (or 1/4 cup honey)
 Dry
-	2 cups 		All-Purpose Flour
-	2 tsp  		Baking Powder
-	1/4 tsp 	Salt
+	- 2 cups 		All-Purpose Flour
+	- 2 tsp  		Baking Powder
+	- 1/4 tsp 	Salt
 
+---
 varieties:
 Classic Almond Chocolate
-	1/2 cup		Almonds
-	1/2 cup		Chocolate Chips
-	[optional] Dark chocolate for dipping
-..................................................
+	- 1/2 cup		Almonds
+	- 1/2 cup		Chocolate Chips
+	- [optional] Dark chocolate for dipping
+
+---
 Lemon Pistachio
-	1  	Lemon zested
-	pinch ground cardamom
-	3/4 cup shelled unsalted pistachios
-	[optional] Melted white chocolate for dipping
-..................................................
+	- 1  	Lemon zested
+	- pinch ground cardamom
+	- 3/4 cup shelled unsalted pistachios
+	- [optional] Melted white chocolate for dipping
+
+---
 Cranberry Orange
-	1 	Orange zested
-	pinch ground ginger
-	3/4 cup sweetended dried cranberries
-..................................................
+	- 1 	Orange zested
+	- pinch ground ginger
+	- 3/4 cup sweetended dried cranberries
+
+---
 chocolate hazelnut espresso
 	[Dry]
 	2 tbsp 	instant espresso powder
@@ -49,7 +52,8 @@ chocolate hazelnut espresso
 	[Optional for dipping/Drizzle]
 	4 oz. 	dark chocolate, chopped
 	1 tbsp 	coconut oil or butter(for melting consistency)
-..................................................
+
+---
 Dark Chocolate Orange Almond
 	[Wet & Flavoring Ingredients]
 	1 tsp 	Orange Zest (from about 1 medium orange)
@@ -58,9 +62,8 @@ Dark Chocolate Orange Almond
 	[Mix-ins]
 	1/4 cup 	roughly chopped Almonds
 	3 oz. 		Dark Chocolate (roughly chopped or chips)
-..................................................
+
 Instructions for Convection Oven(reduce 25F):
-..................................................
 1. Dough Preparation
 	1.1 Prep & Temperature: Preheat your convection oven to 300F(150C). Line a large baking sheet with parchment paper.
 	1.2. Dry Mix: Whisk together the flour, baking powder, and salt.
@@ -74,8 +77,8 @@ Instructions for Convection Oven(reduce 25F):
 	3.2. Crisp: Lay the slices cut-side down on the baking sheet.
 	3.3. Finish: Return to the oven (still at 300F) and bake for 6-8 minutes per side, or until they are perfectly dry and crisp.
 
-..................................................
-#1 - Corey williams version (https://www.allrecipes.com/recipe/17241/biscotti/)
+---
+## 1 - Corey williams version (https://www.allrecipes.com/recipe/17241/biscotti/)
 Ingredients:
 1 cup 		white sugar
 1/2 cup 	vegetable oil
@@ -83,8 +86,9 @@ Ingredients:
 1 tbsp		anise extract
 3.25 cups	AP flour
 1 tbsp		baking powder
-..................................................
-#2 - Sugar Spun Run version(https://sugarspunrun.com/biscotti/)
+
+--- 
+## 2 - Sugar Spun Run version(https://sugarspunrun.com/biscotti/)
 Ingredients:
 10 tbsp 			unsalted butter
 1 1/3 cups(265g) 	sugar
@@ -96,8 +100,9 @@ Ingredients:
 2/3 cup(66g) 		slivered almonds
 2/3 cup(113g) 		chocolate chips
 1/2 cup(170g)		dark chocolate syrup
-..................................................
-#3 - Canadian_in_the_Bay(https://www.food.com/recipe/the-best-almond-biscotti-194901)
+
+---
+## 3 - Canadian_in_the_Bay(https://www.food.com/recipe/the-best-almond-biscotti-194901)
 Ingredients:
 2 cups 		AP-Flour
 3/4 cup 	Slivered almonds
@@ -107,9 +112,8 @@ Ingredients:
 1/4 cup 	butter
 1/4 tsp 	salt
 1 tsp 		vanilla extract
-..................................................
-Notes:
-..................................................
+
+## Notes:
 1. Anise Extract: Classic Italian biscotti are often made with anise extract. Feel free to add 1-2 teaspoons of anise extract or 2 teaspoons of anise seed (in addition to the vanilla extract) if you so desire.
 2. Try four flavors of biscotti - almond, chocolate chip, pistachio lemon, and cranberry orange. Easy recipe for delicious homemade biscotti!
 3. Other varieties: 

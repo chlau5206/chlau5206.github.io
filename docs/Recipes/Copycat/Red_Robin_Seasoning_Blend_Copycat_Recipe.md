@@ -6,9 +6,9 @@ tags:
   - Copycat
 status: in progress
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-09
 ---
-## Ingredients
+# Ingredients
 	* ¼ cup Sea Salt
 	* ¼ cup Smoked Paprika
 	* 2 Tablespoons Garlic Powder
