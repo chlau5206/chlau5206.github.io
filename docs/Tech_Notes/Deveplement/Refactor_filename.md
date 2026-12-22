@@ -6,7 +6,7 @@ tags:
   - Deveplement
 status: in progress
 created: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-15
 ---
 ### Refined Transformation & Sanitization Block Example
 
@@ -14,7 +14,7 @@ Here is how you can polish that section to ensure perfect execution order and cl
 
 PowerShell
 
-```
+``` PowerShell
     # --- Initial base/ext & Trim ---
     $base = [System.IO.Path]::GetFileNameWithoutExtension($oldName).Trim()
     $ext  = [System.IO.Path]::GetExtension($oldName)

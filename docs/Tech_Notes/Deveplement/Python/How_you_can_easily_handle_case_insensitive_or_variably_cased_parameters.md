@@ -29,9 +29,9 @@ param(
 In Python, `argparse` is case-sensitive by default.
 If you want to automatically catch **any** random capitalization (like `-mODeltYpe` or `--MODELTYPE`) and normalize it _before_ `argparse` reads it, you can add a quick normalization loop to `sys.argv` right at the start of your script:
 
-Python
 
-```
+
+``` Python 
 import sys
 
 # Automatically normalize any variant of --modeltype (regardless of casing or dashes) to '--ModelType'
@@ -64,9 +64,7 @@ In Python, the standard convention for command-line parameters (using the built-
 
 When you define arguments in Python, you usually provide **both** the long and short versions so the user has options:
 
-Python
-
-```
+``` Python 
 parser.add_argument("--StartFolder", "-s", default=".", help="Working directory.")
 ```
 

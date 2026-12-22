@@ -6,9 +6,9 @@ tags:
   - MediaAuthoring
 status: in progress
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-12-15
 ---
-```
+``` Python
  def get_video_filter(video_type: str, log_file: Path, debug_mode: bool) -> str:
 
     # Returns the appropriate video filter chain based on the video type preset.
@@ -50,7 +50,7 @@ updated: 2026-11-10
 ```
 
 
-```
+``` Python 
  filter_chain = get_video_filter(video_type, log_file, debug_mode)
  ffmpeg_cmd = [
         "ffmpeg",

@@ -42,6 +42,7 @@ def normalize_filename(filename: str) -> str:
     return name + p.suffix
 
 def generate_unique_filename(
+    parent_dir: Path,        
     base_name: str,
     max_attempts: int = 5,
     extension: str = ".md"
@@ -57,15 +58,37 @@ def generate_unique_filename(
     Returns:
         Unique filename with sequence numbering (e.g., "abc(1).md")
     """
+    candidate = f"{base_name}{extension}"
+
+    if not (parent_dir / candidate).exists():
+        return candidate
+
     counter = 1
+    # while counter <= max_attempts:
+    #     candidate = f"{base_name}({counter}){extension}"
+    #     candidate_path = Path(candidate)
+        
+    #     if not candidate_path.exists():
+    #         return candidate
+        
+    #     counter += 1
+
     while counter <= max_attempts:
-        candidate = f"{base_name}({counter}){extension}"
-        candidate_path = Path(candidate)
-        
-        if not candidate_path.exists():
+
+        candidate = (
+            f"{base_name}({counter})"
+            f"{extension}"
+        )
+
+        if not (parent_dir / candidate).exists():
             return candidate
-        
+
         counter += 1
+
+    return (
+        f"{base_name}({counter})"
+        f"{extension}"
+    )
     
     # Fallback for very rare cases
     if counter > max_attempts:
@@ -190,6 +213,38 @@ def get_markdown_files(
         files.append(md_file)
 
     return sorted(files)
+
+def get_file_dates(
+    path: Path
+) -> tuple[str, str]:
+    """
+    Return created and updated dates
+    formatted as YYYY-MM-DD.
+
+    Returns:
+        (
+            created_date,
+            updated_date
+        )
+    """
+
+    stat = path.stat()
+
+    try:
+        created = datetime.fromtimestamp(
+            stat.st_ctime
+        )
+    except Exception:
+        created = datetime.today()
+
+    updated = datetime.fromtimestamp(
+        stat.st_mtime
+    )
+
+    return (
+        created.strftime("%Y-%m-%d"),
+        updated.strftime("%Y-%m-%d")
+    )
 
 def md5_hash(text: str) -> str:
     """Generate MD5 hash of text"""

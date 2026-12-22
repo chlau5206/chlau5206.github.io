@@ -24,7 +24,6 @@ def title_from_filename(
 
     return name.title()
 
-
 def has_front_matter(
     content: str
 ) -> bool:
@@ -35,7 +34,6 @@ def has_front_matter(
         return False
 
     return lines[0].strip() == "---"
-
 
 def extract_front_matter(
     content: str
@@ -62,7 +60,6 @@ def extract_front_matter(
         body
     )
 
-
 def extract_category(
     yaml_block: str
 ) -> str:
@@ -77,7 +74,6 @@ def extract_category(
         return ""
 
     return match.group(1).strip()
-
 
 def extract_tags(
     yaml_block: str
@@ -106,7 +102,6 @@ def extract_tags(
 
     return tags
 
-
 def extract_excluded_tags(
     yaml_block: str
 ) -> list[str]:
@@ -133,7 +128,6 @@ def extract_excluded_tags(
                 break
 
     return tags
-
 
 def replace_tags(
     yaml_block: str,
@@ -175,7 +169,6 @@ def replace_tags(
 
     return "\n".join(output)
 
-
 def rebuild_document(
     yaml_block: str,
     body: str
@@ -187,3 +180,50 @@ def rebuild_document(
         + "\n---\n"
         + body
     )
+
+def format_yaml_list(
+    items: list[str]
+) -> str:
+    """
+    Convert a Python list into
+    YAML list format.
+
+    Example:
+
+    tags:
+      - python
+      - ai
+    """
+
+    return "\n".join(
+        f"  - {item}"
+        for item in items
+    )
+
+def create_front_matter(
+    title: str,
+    category: str,
+    tags: list[str],
+    created: str,
+    updated: str,
+    status: str = "in progress"
+) -> str:
+    """
+    Generate YAML front matter.
+    """
+
+    tag_lines = format_yaml_list(
+        tags
+    )
+
+    return f"""---
+title: {title}
+category: {category}
+tags:
+{tag_lines}
+status: {status}
+created: {created}
+updated: {updated}
+---
+"""
+

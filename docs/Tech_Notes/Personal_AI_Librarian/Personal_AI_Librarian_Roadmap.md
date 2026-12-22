@@ -24,8 +24,8 @@ updated: 2026-11-02
 Obsidian -> Git->GitHub Pages
 
 ### Workflow order: 
-- [X] Metadata auto classifier 
-- [X] Markdown Cleanup
+- [ ] Metadata auto classifier 
+- [ ] Markdown Cleanup
 - [ ] Note Health Report
 - [ ] Duplicate Detector
 - [ ] AI Tag Generator 
@@ -146,7 +146,7 @@ Here is the ideal way to map your dual-model setup across your three intended wo
 ```
 [Your 16GB Lenovo Laptop]
    ├── Workspace 1: Creative Writing ──> Gemma 4 12B (Better prose, handles long narratives)
-   ├── Workspace 2: Coding ────────────> Qwen 2.5 7B (Precise syntax, faster code blocks)
+   ├── Workspace 2: Coding ────────────> Qwen 3.5:4b (Precise syntax, faster code blocks)
    └── Workspace 3: AI-Librarian ──────> Gemma 4 12B (Stronger context retrieval & summarization)
 ```
 
@@ -176,7 +176,7 @@ Obsidian
 ```text
 AnythingLLM
  + Ollama
- + Qwen2.5:7B
+ + Qwen3.5:4b
  + Llama3:8B
  + Gemma 12B
  + nomic-embed-text

@@ -32,12 +32,11 @@ Phase 2: Metadata standard
 
 Phase 3: Install Ollama
 - [Ollama](irm https://ollama.com/install.ps1 | iex)
-- 
 
 Phase 4: Add AI-Model 
 	[Your 16GB Lenovo Laptop]
 	   ├── Workspace 1: Creative Writing ──> llama3.1:8b  (Better prose, handles long narratives)
-	   ├── Workspace 2: Coding ────────────> Qwen 2.5 7B (Precise syntax, faster code blocks)
+	   ├── Workspace 2: Coding ────────────> Qwen 3.5:4b (Precise syntax, faster code blocks)
 	   └── Workspace 3: AI-Librarian ──────> Gemma 4 12B (Stronger context retrieval & summarization)
 	Embedding: --> nomic-embed-text
 	Vector Store: -> LanceDB
