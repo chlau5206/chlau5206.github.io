@@ -12,9 +12,7 @@ status: completed
 created: 2026-10-31
 updated: 2026-11-02
 ---
-
 ### Ingredients
-
 - 1 ¼ cups all-purpose flour
 - ½ teaspoon kosher salt
 - 8 tablespoons unsalted butter room temperature
@@ -24,12 +22,10 @@ updated: 2026-11-02
 - 1 teaspoon vanilla extract
 - 1 ½ tablespoons unsalted butter melted and cooled
 ### Ganache
-
 - 1 ¼ cups chopped dark chocolate
 - ⅓ cup heavy cream
 - mint extract optional
 ### Instructions
-
 1. Preheat the oven to 350 degrees F. Line two baking sheets with parchment paper.
 2. Mix together the flour and salt. Set aside.
 3. Cream the butter and powdered sugar together until light and fluffy. Beat in the egg and egg white until well combined. Add the vanilla and melted butter, then mix until smooth. Add the flour mixture and mix until just combined.

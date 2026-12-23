@@ -23,4 +23,4 @@ In a small bowl, combine the eggs, egg yolk and sugar and whisk just until blend
 
 Strain the mixture through a fine-mesh sieve into a bowl. Stir in the vanilla. Cover with plastic wrap, pressing it directly on the surface to prevent a skin from forming, and let cool. Refrigerate for at least 2 hours or for up to 2 days.
 
-![](../Attachments/Crème_Anglaise.jpg)
+![](../American/Attachments/Crème_Anglaise.jpg)

@@ -29,6 +29,7 @@ import hashlib
 from lib.file_utils import *
 from lib.markdown_utils import * 
 from lib.metadata_utils import * 
+from lib.report_utils import * 
 
 # =====================================================================
 # CONFIG
@@ -39,6 +40,7 @@ DEFAULT_SKIP_FOLDERS = ({"Reports", "Archive"})
 DEFAULT_SKIP_FILES = ({"index.md", "README.md"})
 DEFAULT_THRESHOLD = 85
 NOW = datetime.now()
+MODULE_NAME = "Duplicate_Detector"
 
 # =====================================================================
 # HELPERS
@@ -124,12 +126,14 @@ def generate_report(
 
     lines = []
 
-    lines.append("# Duplicate Report")
-    lines.append("")
-    lines.append(f"Generated: {NOW}.strftime('%Y-%m-%d_%H:%M')")  
-    lines.append("")
-    lines.append(f"Threshold: {threshold}%")
-    lines.append("")
+    title = "Duplicate Report"
+    lines.append(create_report_header(NOW, MODULE_NAME, threshold))
+    # lines.append("# Duplicate Report")
+    # lines.append("")
+    # lines.append(f"Generated: {NOW}.strftime('%Y-%m-%d_%H:%M')")  
+    # lines.append("")
+    # lines.append(f"Threshold: {threshold}%")
+    # lines.append("")
 
     # ---------------------------------------------------------
     # Exact duplicates
@@ -227,7 +231,7 @@ def main():
         help="Minimum similarity percentage for matches"
     )
     args = parser.parse_args()
-
+    
     docs_root = Path(args.docs)
     files = get_markdown_files(docs_root, DEFAULT_SKIP_FOLDERS, DEFAULT_SKIP_FILES)
     
@@ -235,7 +239,7 @@ def main():
     exact_duplicates, filename_matches, content_matches = analyze_duplicates(files, args.threshold)
     
     # Generate report file
-    report_file = docs_root / "reports" / f"Duplicate_Report_{NOW.strftime('%Y-%m-%d_%H-%M')}.md"
+    report_file = docs_root / "reports" / f"{MODULE_NAME}_Report_{NOW.strftime('%Y-%m-%d_%H-%M')}.md"
     
     # Generate report
     generate_report(

@@ -13,9 +13,7 @@ created: 2026-10-29
 updated: 2026-11-02
 ---
 
-powershell
-
-```
+``` PowerShell 
 # Set the target folder path
 $folderPath = "C:\Your\Folder\Path"
 

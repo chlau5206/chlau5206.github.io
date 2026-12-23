@@ -60,7 +60,6 @@ DEFAULT_SKIP_FILES = frozenset({
     "README.md"
 })
 
-
 # ---------------------------------------------------------
 # Metadata Builder
 # ---------------------------------------------------------
@@ -80,36 +79,17 @@ def build_metadata(
 
     title = title_from_filename(md_file.name)
 
-    stat = md_file.stat()
-
-    try:
-        created = datetime.fromtimestamp(stat.st_ctime)
-    except Exception:
-        created = datetime.today()
-
-    updated = datetime.fromtimestamp(stat.st_mtime)
-
-    created_str = created.strftime("%Y-%m-%d")
-    updated_str = updated.strftime("%Y-%m-%d")
-
-    tag_lines = "\n".join(
-        f"  - {tag}"
-        for tag in tags
+    created_str, updated_str = (
+        get_file_dates(md_file)
     )
 
-    metadata = f"""---
-title: {title}
-category: {category}
-tags:
-{tag_lines}
-status: in progress
-created: {created_str}
-updated: {updated_str}
----
-"""
-
-    return metadata
-
+    return create_front_matter(
+        title=title,
+        category=category,
+        tags=folders,
+        created=created_str,
+        updated=updated_str
+    )
 
 # ---------------------------------------------------------
 # File Processing
@@ -129,10 +109,6 @@ def process_file(
                           skip_files=DEFAULT_SKIP_FILES,
                           skip_folders=DEFAULT_SKIP_FOLDERS):
         return
-
-    # if md_file.name.lower() == "index.md":
-    #     print(f"SKIP (index): {md_file}")
-    #     return
 
     content = md_file.read_text(
         encoding="utf-8",
@@ -210,16 +186,32 @@ def main():
 
     # Recursive mode
 
-    for md_file in docs_root.rglob("*.md"):
+    # for md_file in docs_root.rglob("*.md"):
+    for md_file in get_markdown_files(
+        docs_root,
+        DEFAULT_SKIP_FOLDERS,
+        DEFAULT_SKIP_FILES
+    ):
 
         new_name = normalize_filename(
             md_file.name
         )
 
-        if new_name != md_file.name:
+        if new_name != md_file.name :
+            # Generate unique filename WITH correct directory context
+            base_name = new_name.split(".")[0]
+            
+            # new_path = md_file.parent / generate_unique_sequence_filename(
+            #     base_name=base_name,
+            #     max_attempts=5,
+            #     extension=md_file.suffix
+            # )
 
-            new_path = md_file.with_name(
-                new_name
+            new_path = generate_unique_sequence_filename(
+                parent_dir=md_file.parent,
+                base_name=base_name,
+                max_attempts=5,
+                extension=md_file.suffix
             )
 
             print(
@@ -228,9 +220,12 @@ def main():
             )
 
             if not args.dry_run:
-                md_file.rename(new_path)
-
-            md_file = new_path
+                try:
+                    md_file.rename(new_path)
+                    md_file = new_path
+                except Exception as e:
+                    print(f"ERROR: Failed to rename {md_file.name} to {new_path.name}: {e}")
+                    continue  # Continue with next file
 
         process_file(
             md_file,

@@ -6,10 +6,8 @@ tags:
   - Copycat
 status: in progress
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-09
 ---
-# Pret a Manger Chocolate Chip Cookie Recipe
-
 ## Ingredients
 	- 110g unsalted butter
 	- 170g caster sugar

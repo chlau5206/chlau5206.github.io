@@ -56,4 +56,4 @@ Instructions
 By
 Rose Ziemann
 
-![Slow Cooker Beef and Potato Stew](../Attachments/Slow%20Cooker%20Beef%20and%20Potato%20Stew.jpg)
+![Slow Cooker Beef and Potato Stew](Attachments/Slow%20Cooker%20Beef%20and%20Potato%20Stew.jpg)

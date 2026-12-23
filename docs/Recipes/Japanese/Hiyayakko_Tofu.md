@@ -1,3 +1,13 @@
+---
+title: Hiyayakko Tofu
+category: Recipes
+tags:
+  - Recipes
+  - Japanese
+status: in progress
+created: 2026-11-23
+updated: 2026-11-23
+---
 Hiyayakko
 (cold tofu salad) Recipe
 

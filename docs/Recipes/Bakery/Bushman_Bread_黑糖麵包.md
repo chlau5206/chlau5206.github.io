@@ -1,37 +1,30 @@
 ---
 title: Bushman Bread 黑糖麵包
-
 category: Recipes
-
 tags:
   - Recipes
   - Bakery
-
 status: completed
-
 created: 2026-11-02
-updated: 2026-11-02
+updated: 2026-12-10
 ---
-### Bushman Bread-黑糖麵包
+# Bushman Bread-黑糖麵包
 
 6個份量 6pcs  
 ## 材料:
-高筋麵粉 50g Bread Flour  
-水 35ml Water   
-酵母 1g Instant Yeast  
-鹽 1g Salt  
+- 全麥粉  Whole Wheat Flour  100g
+- 高筋麵粉  Bread Flour 130g
+- 湯種  Utane Dough  100g
+- 可可粉  Cocoa Powder  10g
+- 鹽  Salt  3g
+- 黑糖蜜  Dark Molasses  40g
+- 砂糖  Brown Sugar  20g
 
-全麥粉 150g Whole Wheat Flour  
-高筋麵粉 50g Bread Flour  
-可可粉 5g Cocoa Powder  
+- 酵母  Instant Yeast  7g
+- 牛奶  Milk  50 ml
+- 無鹽牛油  Unsalted Butter  30g
+
 黑麥芽粉 5g Dark Malt Powder  
-鹽 1g Salt  
-黑糖蜜 10g Dark Molasses  
-砂糖 40g Sugar  
-酵母 2g Instant Yeast  
-牛奶 175ml Milk  
-無鹽牛油 20g Unsalted Butter  
-
 ## 做法:
 1.高筋麵粉及鹽拌勻  
 2.酵母及水拌勻備用  
@@ -50,3 +43,4 @@ updated: 2026-11-02
 15.將麵包搓成長條狀放到烤盤  
 16.麵包灑水及包保鮮紙發酵約1小時,預熱焗爐至180℃  
 17.表面灑上全麥粉,以180℃焗15-20分鐘,取出放涼  
+
